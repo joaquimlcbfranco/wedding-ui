@@ -39,7 +39,7 @@
                   "maximumWarning": "8kB",
                   "maximumError": "12kB"
                 }
-              ],
+              ]
               "outputHashing": "all"
             },
             "development": {
