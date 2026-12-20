@@ -1,0 +1,79 @@
+<main class="page lining dots">
+  <div class="top-bar">
+    <app-lang-switch />
+  </div>
+
+  <div class="stage">
+    @if (!isOpen()) {
+      <p class="prompt">{{ t().invite.tapToOpen }}</p>
+    }
+
+    <div
+      class="envelope-wrap"
+      [class.open]="isOpen()"
+      role="button"
+      tabindex="0"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-label]="isOpen() ? t().invite.closeHint : t().invite.tapToOpen"
+      (click)="toggle()"
+      (keydown.enter)="toggle()"
+      (keydown.space)="$event.preventDefault(); toggle()"
+    >
+      <div class="envelope-back"></div>
+
+      <!-- Cream invitation card that slides out -->
+      <article class="card" (click)="$event.stopPropagation()">
+        <div class="card-art" aria-hidden="true">
+          <img class="floral floral-bottom-left" src="assets/lower_flower.png" alt="" />
+        </div>
+
+        <div class="card-body">
+          <p class="kicker">{{ t().invite.kicker }}</p>
+
+          <h1 class="names">
+            <span>Blandina</span>
+            <img class="name-amp" src="assets/ampersand.png" alt="&amp;" />
+            <span>Joaquim</span>
+          </h1>
+
+          <p class="message">{{ t().invite.message }}</p>
+          <p class="date">{{ t().dateShort }}</p>
+
+          <p class="schedule">
+            {{ t().invite.ceremonyLine }}<br />
+            {{ t().invite.receptionLine }}
+          </p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-solid" routerLink="/rsvp">{{ t().invite.rsvpCta }}</a>
+          <a class="btn btn-outline" routerLink="/">{{ t().invite.detailsCta }}</a>
+          <button type="button" class="close-link" (click)="toggle()">
+            {{ t().invite.closeHint }}
+          </button>
+        </div>
+      </article>
+
+      <div class="envelope-front">
+        @if (guestName()) {
+          <div class="guest-tag">
+            <span class="for-label">{{ t().invite.forLabel }}</span>
+            <span class="guest-name">{{ guestName() }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="envelope-flap">
+        <div class="seal" aria-hidden="true">
+          <span>B</span>
+          <span
+            class="seal-amp"
+            [style.-webkit-mask-image]="'url(assets/ampersand.png)'"
+            [style.mask-image]="'url(assets/ampersand.png)'"
+          ></span>
+          <span>J</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

@@ -9,6 +9,8 @@ import {
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { RsvpService } from './rsvp.service'; // Adjust path if needed
+import { I18nService } from '../../i18n.service';
+import { LangSwitch } from '../../lang-switch';
 
 type Attendance = 'both' | 'ceremony' | 'reception' | 'none';
 
@@ -20,11 +22,13 @@ interface AttendanceOption {
 
 @Component({
   selector: 'app-rsvp',
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, LangSwitch],
   templateUrl: './rsvp.html',
   styleUrl: './rsvp.css',
 })
 export class Rsvp {
+  readonly i18n = inject(I18nService);
+  readonly t = this.i18n.dict;
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly rsvpService = inject(RsvpService);
 

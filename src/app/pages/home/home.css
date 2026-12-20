@@ -33,9 +33,44 @@ a:focus-visible, button:focus-visible {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(31, 53, 77, 0.08);
 }
-.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.logo { font-family: var(--script); font-size: 2.1rem; color: var(--salmon); text-decoration: none; line-height: 1; }
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 64px;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 2rem;
+  color: var(--salmon);
+  text-decoration: none;
+  line-height: 1;
+}
+.logo-amp {
+  height: 0.68em;
+  width: auto;
+  display: block;
+  transform: translateY(0.06em);
+}
 .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: center;
   background: var(--navy); color: var(--cream); text-decoration: none;
   padding: 0.45rem 1.35rem; border-radius: 999px;
   font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em;
@@ -83,20 +118,30 @@ a:focus-visible, button:focus-visible {
 }
 .tag > p, .tag > h1 { position: relative; z-index: 1; }
 
-.peony { position: absolute; pointer-events: none; opacity: 0.85; }
-.peony-top { top: 0; right: 0; width: 115px; }
-.peony-bottom { bottom: 0; left: 0; width: 135px; }
-
 .kicker { font-size: 1rem; letter-spacing: 0.16em; color: var(--navy); text-transform: uppercase; }
 .names {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.16em;
   margin: 0.2rem 0;
-  font-size: clamp(2.8rem, 8vw, 4.8rem); line-height: 1.15;
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(2rem, 7.8vw, 4.8rem);
+  line-height: 1.1;
   color: var(--salmon);
+}
+.name-amp {
+  height: 0.56em;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+  transform: translateY(0.08em);
 }
 .tag-date { letter-spacing: 0.1em; color: var(--navy); font-weight: 600; }
 .countdown { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--salmon); font-weight: 600; }
 
-/* Info Cards: Crisp Cream + Deep Navy (#1F354D) */
+/* Info Cards */
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .card {
   background: var(--cream); border-radius: 6px;
@@ -112,7 +157,9 @@ a:focus-visible, button:focus-visible {
   font-style: italic;
 }
 .card-time {
-  font-family: var(--script); font-size: 4.5rem; line-height: 1.05;
+  font-family: var(--script);
+  font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+  line-height: 1.05;
   color: var(--salmon);
   margin-top: 0.1rem;
 }
@@ -128,7 +175,7 @@ a:focus-visible, button:focus-visible {
   color: var(--navy);
 }
 
-/* RSVP strip: Clean Cream + Navy */
+/* RSVP strip */
 .rsvp-strip {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   margin-top: 1.5rem; padding: 1.35rem 2rem;
@@ -158,12 +205,24 @@ a:focus-visible, button:focus-visible {
 
 /* Tablet and mobile */
 @media (max-width: 760px) {
+  .wrap { padding-left: 1rem; padding-right: 1rem; }
+  .nav { gap: 0.45rem; }
+  .nav-actions { gap: 0.4rem; }
+  .logo { font-size: 1.5rem; }
+  .nav-cta {
+    padding: 0.38rem 0.78rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  :host ::ng-deep .lang-btn {
+    font-size: 0.72rem;
+    padding: 0.22rem 0.48rem;
+  }
   .cards { grid-template-columns: 1fr; }
-  .card-time { font-size: 3.8rem; }
+  .card-time { font-size: clamp(2rem, 7.6vw, 2.7rem); }
   .rsvp-strip { flex-direction: column; text-align: center; gap: 1rem; }
-  .tag { padding-left: 1.25rem; padding-right: 1.25rem; }
-  .peony-top { width: 80px; }
-  .peony-bottom { width: 90px; }
+  .tag { padding: 1.65rem 1rem 1.85rem; }
+  .names { font-size: clamp(1.85rem, 7.6vw, 2.7rem); }
   .dots {
     background-image:
       radial-gradient(circle, var(--navy) 0 6px, transparent 6.5px),

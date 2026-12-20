@@ -1,0 +1,499 @@
+:host {
+  --navy: #1F354D;
+  --salmon: #E06D60;
+  --cream: #fffff8;
+  --muted: #5C6B7A;
+
+  --env-paper: #f8f5ee;
+  --env-pocket: #f1ece1;
+  --env-flap: #e8e1d2;
+  --env-back: #dcd3c1;
+  --env-edge: rgba(31, 53, 77, 0.15);
+
+  --script: 'Citadel Script', 'Pinyon Script', cursive;
+  --serif: 'Coldiac', 'Cormorant SC', Georgia, serif;
+
+  display: block;
+  min-height: 100vh;
+  color: var(--navy);
+  font-family: var(--serif);
+}
+
+h1, p { margin: 0; }
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1rem 3rem;
+  box-sizing: border-box;
+  overflow-x: clip;
+  background-color: var(--salmon);
+  background-image:
+    radial-gradient(circle, var(--navy) 0 7px, transparent 7.5px),
+    radial-gradient(circle, var(--navy) 0 7px, transparent 7.5px);
+  background-size: 96px 96px;
+  background-position: 0 0, 48px 48px;
+}
+
+.top-bar {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.top-bar > * {
+  background: rgba(255, 255, 248, 0.94);
+  border-radius: 999px;
+  padding: 0.15rem 0.3rem;
+  box-shadow: 0 6px 18px rgba(31, 53, 77, 0.18);
+}
+
+.stage {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.prompt {
+  display: inline-block;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 248, 0.94);
+  border: 1px solid rgba(31, 53, 77, 0.16);
+  box-shadow: 0 6px 18px rgba(31, 53, 77, 0.18);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  font-weight: 600;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+/* Envelope container */
+.envelope-wrap {
+  position: relative;
+  width: min(92vw, 540px);
+  height: 330px;
+  border-radius: 6px;
+  cursor: pointer;
+  perspective: 1200px;
+  overflow: visible;
+  box-shadow: none;
+  filter:
+    drop-shadow(0 18px 28px rgba(31, 53, 77, 0.22))
+    drop-shadow(0 3px 6px rgba(31, 53, 77, 0.12));
+  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+}
+
+.envelope-wrap:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+
+.envelope-wrap.open {
+  transform: translateY(115px);
+  filter:
+    drop-shadow(0 22px 32px rgba(31, 53, 77, 0.24))
+    drop-shadow(0 4px 8px rgba(31, 53, 77, 0.14));
+  cursor: default;
+}
+
+.envelope-back,
+.envelope-front,
+.envelope-flap {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Back interior of envelope with subtle cotton grain */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid var(--env-edge);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 248, 0.35), rgba(31, 53, 77, 0.12) 100%),
+    repeating-linear-gradient(45deg, rgba(31, 53, 77, 0.014) 0 1px, transparent 1px 5px),
+    radial-gradient(rgba(31, 53, 77, 0.03) 1px, transparent 0) 0 0 / 11px 11px,
+    linear-gradient(180deg, #cfc4af 0%, var(--env-back) 100%);
+  box-shadow:
+    inset 0 14px 24px rgba(31, 53, 77, 0.16),
+    inset 0 -2px 4px rgba(255, 255, 248, 0.4);
+}
+
+/* Cream invitation card */
+.card {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  top: 16px;
+  background: var(--cream);
+  border: 1px solid rgba(31, 53, 77, 0.14);
+  border-radius: 6px;
+  padding: 1.65rem clamp(1.25rem, 4vw, 2.25rem) 1.35rem;
+  text-align: center;
+  box-sizing: border-box;
+  box-shadow: 0 10px 26px rgba(31, 53, 77, 0.16);
+  opacity: 0;
+  transform: translateY(40px);
+  pointer-events: none;
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s,
+    opacity 0.3s ease 0.2s;
+}
+
+.envelope-wrap.open .card {
+  z-index: 4;
+  opacity: 1;
+  transform: translateY(-215px);
+  pointer-events: auto;
+}
+
+.card-art {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floral {
+  position: absolute;
+  opacity: 0.18;
+  filter: sepia(0.35) hue-rotate(-25deg) saturate(1.2);
+}
+
+.floral-bottom-left {
+  left: -24px;
+  bottom: -20px;
+  width: clamp(130px, 24vw, 195px);
+}
+
+.card-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* Secondary stationery texts — uniform size */
+.kicker,
+.message,
+.schedule {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--navy);
+}
+
+.kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.names {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0.16em;
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 5.8vw, 3.2rem);
+  line-height: 1.15;
+  color: var(--salmon);
+  margin: 0.2rem 0 0.3rem;
+}
+
+.name-amp {
+  height: 0.56em;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+  transform: translateY(0.08em);
+}
+
+.message {
+  margin: 0.25rem auto 0;
+  max-width: 34rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+.card .date {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--salmon);
+  margin: 0.3rem 0 0.55rem;
+}
+
+.schedule {
+  margin: 0 auto;
+  max-width: 34rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid rgba(31, 53, 77, 0.14);
+  border-bottom: 1px solid rgba(31, 53, 77, 0.14);
+  letter-spacing: 0.04em;
+}
+
+/* Action buttons */
+.card .actions {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-solid { background: var(--navy); color: var(--cream); }
+.btn-solid:hover { background: var(--salmon); }
+.btn-outline { border: 1.5px solid var(--navy); color: var(--navy); background: var(--cream); }
+.btn-outline:hover { background: var(--navy); color: var(--cream); }
+
+.close-link {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.close-link:hover { color: var(--navy); }
+
+/* Front pocket of envelope with folded paper shading */
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background:
+    radial-gradient(circle at 50% 85%, rgba(31, 53, 77, 0.07), transparent 65%),
+    repeating-linear-gradient(-25deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 6px),
+    radial-gradient(rgba(31, 53, 77, 0.025) 1px, transparent 0) 0 0 / 11px 11px,
+    linear-gradient(170deg, #fbf9f3 0%, var(--env-paper) 42%, var(--env-pocket) 100%);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+  box-sizing: border-box;
+  pointer-events: none;
+  filter: drop-shadow(0 -3px 6px rgba(31, 53, 77, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset -1px 0 0 rgba(31, 53, 77, 0.08);
+  transition: height 0.4s ease 0.2s;
+}
+
+.envelope-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(28.5deg, transparent 49.6%, rgba(255, 255, 255, 0.55) 49.9%, rgba(31, 53, 77, 0.1) 50.2%, transparent 50.6%),
+    linear-gradient(-28.5deg, transparent 49.6%, rgba(255, 255, 255, 0.55) 49.9%, rgba(31, 53, 77, 0.1) 50.2%, transparent 50.6%);
+  opacity: 0.45; /* mais subtil para não criar um "X" forte */
+}
+
+.envelope-wrap.open .envelope-front {
+  inset: auto 0 0;
+  height: 118px;
+  clip-path: polygon(0 0, 50% 34%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Optional personalized guest name tag */
+.guest-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--navy);
+}
+.for-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.guest-name {
+  font-family: var(--script);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+/* Hinged top flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 6;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, transparent 32%),
+    repeating-linear-gradient(25deg, rgba(31, 53, 77, 0.015) 0 1px, transparent 1px 6px),
+    radial-gradient(rgba(31, 53, 77, 0.025) 1px, transparent 0) 0 0 / 11px 11px,
+    linear-gradient(180deg, #f6f2e8 0%, var(--env-flap) 88%, #dcd2be 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 6px 9px rgba(31, 53, 77, 0.16));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.2s ease 0.35s,
+    z-index 0s 0.3s;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.25rem;
+  box-sizing: border-box;
+}
+
+.envelope-wrap.open .envelope-flap {
+  transform: rotateX(180deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Navy wax seal */
+.seal {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #2c4a6b 0%, var(--navy) 72%);
+  color: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
+  padding: 0 0.65rem 0 0.5rem;
+  box-sizing: border-box;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 1.52rem;
+  line-height: 1;
+  border: 3px solid rgba(248, 248, 242, 0.42);
+  box-shadow:
+    0 8px 16px rgba(31, 53, 77, 0.34),
+    0 2px 4px rgba(31, 53, 77, 0.25),
+    inset 0 3px 6px rgba(255, 255, 255, 0.16),
+    inset 0 -5px 10px rgba(10, 20, 32, 0.45);
+  transition: opacity 0.2s;
+}
+
+.seal::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 248, 242, 0.22);
+  pointer-events: none;
+}
+
+.seal span:first-child {
+  display: inline-block;
+  transform: translate(0.04em, -0.02em);
+}
+
+.seal span:last-child {
+  display: inline-block;
+  transform: translate(-0.18em, 0.06em);
+}
+
+.seal-amp {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  background-color: var(--cream);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transform: translate(-0.04em, 0.08em);
+}
+
+.envelope-wrap.open .seal {
+  opacity: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-wrap, .card, .envelope-flap, .envelope-front, .seal, .prompt {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    background-image:
+      radial-gradient(circle, var(--navy) 0 6px, transparent 6.5px),
+      radial-gradient(circle, var(--navy) 0 6px, transparent 6.5px);
+    background-size: 76px 76px;
+    background-position: 0 0, 38px 38px;
+  }
+}
+
+@media (max-width: 540px) {
+  .kicker,
+  .message,
+  .schedule {
+    font-size: 0.75rem;
+  }
+  .envelope-wrap {
+    height: 270px;
+  }
+  .envelope-wrap.open {
+    transform: translateY(155px);
+    padding-bottom: 135px;
+  }
+  .envelope-wrap.open .envelope-front {
+    height: 82px;
+    clip-path: polygon(0 0, 50% 24%, 100% 0, 100% 100%, 0 100%);
+  }
+  .envelope-wrap.open .card {
+    padding-bottom: 2.25rem;
+    transform: translateY(-285px);
+  }
+  .card .actions {
+    flex-direction: column;
+  }
+}

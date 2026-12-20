@@ -1,7 +1,14 @@
 <header class="header">
   <nav class="nav wrap" aria-label="Main">
-    <a class="logo" href="/">B &amp; J</a>
-    <a class="nav-cta" routerLink="/rsvp">Confirm attendance</a>
+    <a class="logo" href="/" aria-label="Blandina and Joaquim">
+      <span>B</span>
+      <img class="logo-amp" src="assets/ampersand.png" alt="&amp;" />
+      <span>J</span>
+    </a>
+    <div class="nav-actions">
+      <app-lang-switch />
+      <a class="nav-cta" routerLink="/rsvp">{{ t().nav.rsvpCta }}</a>
+    </div>
   </nav>
 </header>
 
@@ -9,27 +16,29 @@
   <section class="lining dots">
     <div class="lining-inner">
       <div class="tag">
-        <img class="peony peony-top" src="images/peony-top.png" alt="" (error)="hide($event)" />
-        <img class="peony peony-bottom" src="images/peony-bottom.png" alt="" (error)="hide($event)" />
-        <p class="kicker">We're getting married</p>
-        <h1 class="names">{{ names }}</h1>
+        <p class="kicker">{{ t().home.kicker }}</p>
+        <h1 class="names">
+          <span>Blandina</span>
+          <img class="name-amp" src="assets/ampersand.png" alt="&amp;" />
+          <span>Joaquim</span>
+        </h1>
         <p class="tag-date">
-          {{ dateLong }}
-          @if (daysLeft > 0) {
-            <span class="countdown">{{ countdown }}</span>
+          {{ t().dateLong }}
+          @if (countdown()) {
+            <span class="countdown">{{ countdown() }}</span>
           }
         </p>
       </div>
 
       <div class="cards">
-        @for (event of events; track event.id) {
+        @for (event of t().home.events; track event.id) {
           <article class="card">
             <p class="card-title">{{ event.title }}</p>
             @if (event.description) {
               <p class="card-desc">{{ event.description }}</p>
             }
             <p class="card-time">{{ event.time }}</p>
-            <p class="card-ampm">{{ event.timeLabel }}, please arrive on time</p>
+            <p class="card-ampm">{{ arriveText(event.timeLabel) }}</p>
 
             <p class="venue">{{ event.venue }}</p>
             <p class="place">{{ event.place }}</p>
@@ -43,7 +52,7 @@
             }
 
             <a class="btn btn-outline btn-small" [href]="mapLink(event.mapQuery)" target="_blank" rel="noopener">
-              Open in Maps
+              {{ t().home.openInMaps }}
             </a>
           </article>
         }
@@ -55,19 +64,19 @@
 
       <div class="rsvp-strip">
         <p>
-          <strong>Will you be joining us?</strong>
-          Let us know if you can make it.
+          <strong>{{ t().home.rsvpTitle }}</strong>
+          {{ t().home.rsvpBody }}
           @if (rsvpDeadline) {
-            Please reply by {{ rsvpDeadline }}.
+            {{ deadlineText(rsvpDeadline) }}
           }
         </p>
-        <a class="btn btn-solid" routerLink="/rsvp">Confirm attendance</a>
+        <a class="btn btn-solid" routerLink="/rsvp">{{ t().home.rsvpButton }}</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <p class="footer-names">{{ names }}</p>
-  <p class="footer-date">{{ dateLong }}</p>
+  <p class="footer-names">{{ t().names }}</p>
+  <p class="footer-date">{{ t().dateLong }}</p>
 </footer>
