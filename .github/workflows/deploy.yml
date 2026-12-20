@@ -4,7 +4,6 @@ on:
   push:
     branches: [ main ] # Change to 'master' if your main branch is master
 
-# 1. Grant GitHub Actions permission to write back to the repository
 permissions:
   contents: write
 
@@ -26,6 +25,9 @@ jobs:
 
       - name: Build Project
         run: npm run build -- --configuration production --base-href "/wedding-ui/"
+
+      - name: Add SPA 404 fallback
+        run: cp dist/wedding-frontend/browser/index.html dist/wedding-frontend/browser/404.html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
